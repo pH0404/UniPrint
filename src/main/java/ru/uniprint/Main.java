@@ -1,8 +1,11 @@
 package ru.uniprint;
 
+import java.nio.file.Path;
+
 public class Main {
     public static void main(String[] args) {
-        PrintService service = new PrintService();
+        Path file = Path.of(args.length == 0 ? "orders.csv" : args[0]);
+        PrintService service = new PrintService(new FileOrderRepository(file));
         System.out.println(service.submit("BW", 10, "STAFF", false, false));
         System.out.println(service.submit("COLOR", 10, "STAFF", false, true));
         System.out.println("Report:");
