@@ -12,11 +12,12 @@ public class PrintService {
             String customer,
             boolean urgent,
             boolean delivery) {
+        PrintRequest request = PrintRequest.parse(type, pages, customer, urgent, delivery);
         double total = 0;
 
-        if (type.equals("BW")) {
+        if (request.type() == PrintRequest.Type.BW) {
             total = pages * 5;
-            if (customer.equals("STUDENT")) {
+            if (request.customer() == PrintRequest.Customer.STUDENT) {
                 total = total - total * 0.1;
             }
             if (urgent) {
@@ -30,7 +31,7 @@ public class PrintService {
             if (urgent) {
                 total += 100;
             }
-            if (customer.equals("STUDENT")) {
+            if (request.customer() == PrintRequest.Customer.STUDENT) {
                 total = total - total * 0.1;
             }
             if (delivery) {
