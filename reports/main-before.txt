@@ -1,0 +1,9 @@
+Order created
+Price: 50.0
+OK:50.0
+Order created
+Price: 350.0
+OK:350.0
+Report:
+BW;10;STAFF;50.0
+COLOR;10;STAFF;350.0
