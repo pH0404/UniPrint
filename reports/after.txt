@@ -1,0 +1,35 @@
+-------------------------------------------------------------------------------
+Test set: ru.uniprint.FileOrderRepositoryTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in ru.uniprint.FileOrderRepositoryTest
+-------------------------------------------------------------------------------
+Test set: ru.uniprint.PrintServiceTest
+-------------------------------------------------------------------------------
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.214 s -- in ru.uniprint.PrintServiceTest
+
+ru.uniprint.FileOrderRepositoryTest
+PASS malformedFlagIsReported
+PASS invalidInputLeavesFileUnchanged
+PASS clearPersists
+PASS reopenAndAppend
+PASS writeToDirectoryFails
+
+ru.uniprint.PrintServiceTest
+PASS nullType
+PASS onePage
+PASS bothExtrasForStaff
+PASS blackAndWhiteForStudent
+PASS fiveHundredPages
+PASS negativePages
+PASS colorWithDelivery
+PASS blackAndWhiteForStaff
+PASS zeroPages
+PASS urgentColorForStudent
+PASS unknownCustomer
+PASS nullCustomer
+PASS failedSave
+PASS bothExtrasForStudent
+PASS unknownType
+PASS colorForStaff
+PASS independentServices
+PASS tooManyPages
