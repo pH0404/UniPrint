@@ -10,7 +10,6 @@ class PrintServiceTest {
     @BeforeEach
     void setUp() {
         service = new PrintService();
-        service.clearHistory();
     }
 
     @Test
@@ -68,13 +67,14 @@ class PrintServiceTest {
 
     private void assertRejected(String type, int pages, String customer) {
         service.submit("BW", 1, "STAFF", false, false);
-        var before = java.util.List.copyOf(PrintService.history);
+        var before = service.history();
+        assertEquals(1, before.size());
         assertAll(
                 () -> assertThrows(IllegalArgumentException.class, () -> {
                     String reply = service.submit(type, pages, customer, false, false);
                     fail("Unexpected reply: " + reply);
                 }),
-                () -> assertEquals(before, PrintService.history));
+                () -> assertEquals(before, service.history()));
     }
 
     @Test
@@ -82,22 +82,21 @@ class PrintServiceTest {
         PrintService other = new PrintService();
         service.submit("BW", 1, "STAFF", false, false);
         other.clearHistory();
-        assertEquals(1, PrintService.history.size());
+        assertEquals(1, service.history().size());
+        assertTrue(other.history().isEmpty());
     }
 
     @Test
     void failedSave() {
-        var original = PrintService.history;
-        try {
-            PrintService.history = java.util.Collections.unmodifiableList(original);
-            assertThrows(UnsupportedOperationException.class, () -> {
-                String reply = service.submit("BW", 10, "STAFF", false, false);
-                fail("Unexpected reply: " + reply);
-            });
-        } finally {
-            PrintService.history = original;
-            assertTrue(original.isEmpty());
-        }
+        OrderRepository broken = new OrderRepository() {
+            public void save(PrintOrder order) { throw new UnsupportedOperationException(); }
+            public java.util.List<PrintOrder> findAll() { return java.util.List.of(); }
+            public void clear() {}
+        };
+        PrintService failing = new PrintService(broken);
+        assertThrows(UnsupportedOperationException.class,
+                () -> failing.submit("BW", 10, "STAFF", false, false));
+        assertTrue(failing.history().isEmpty());
     }
 
     private void assertAmount(double expected, String result) {

@@ -6,6 +6,10 @@ public class Main {
         System.out.println(service.submit("BW", 10, "STAFF", false, false));
         System.out.println(service.submit("COLOR", 10, "STAFF", false, true));
         System.out.println("Report:");
-        service.printReport();
+        for (PrintOrder order : service.history()) {
+            PrintRequest request = order.request();
+            System.out.printf("%s;%d;%s;%s%n", request.type(), request.pages(),
+                    request.customer(), order.total().toPlainString());
+        }
     }
 }

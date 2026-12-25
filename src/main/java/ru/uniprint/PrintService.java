@@ -1,11 +1,20 @@
 package ru.uniprint;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class PrintService {
-    public static List<String> history = new ArrayList<>();
+    private final OrderRepository repository;
 
+    public PrintService() {
+        this(new InMemoryOrderRepository());
+    }
+
+    public PrintService(OrderRepository repository) {
+        this.repository = Objects.requireNonNull(repository);
+    }
+
+    /** Returns OK:amount only after saving. Invalid input raises IllegalArgumentException. */
     public String submit(
             String type,
             int pages,
@@ -14,24 +23,15 @@ public class PrintService {
             boolean delivery) {
         PrintRequest request = PrintRequest.parse(type, pages, customer, urgent, delivery);
         var total = PriceCalculator.total(request);
-
-        String order = type + ";" + pages
-                + ";" + customer + ";" + total;
-        history.add(order);
-
-        System.out.println("Order created");
-        System.out.println("Price: " + total);
-
-        return "OK:" + total;
+        repository.save(new PrintOrder(request, total));
+        return "OK:" + total.toPlainString();
     }
 
-    public void printReport() {
-        for (String order : history) {
-            System.out.println(order);
-        }
+    public List<PrintOrder> history() {
+        return repository.findAll();
     }
 
     public void clearHistory() {
-        history.clear();
+        repository.clear();
     }
 }
