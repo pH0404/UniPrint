@@ -13,31 +13,7 @@ public class PrintService {
             boolean urgent,
             boolean delivery) {
         PrintRequest request = PrintRequest.parse(type, pages, customer, urgent, delivery);
-        double total = 0;
-
-        if (request.type() == PrintRequest.Type.BW) {
-            total = pages * 5;
-            if (request.customer() == PrintRequest.Customer.STUDENT) {
-                total = total - total * 0.1;
-            }
-            if (urgent) {
-                total += 100;
-            }
-            if (delivery) {
-                total += 200;
-            }
-        } else {
-            total = pages * 15;
-            if (urgent) {
-                total += 100;
-            }
-            if (request.customer() == PrintRequest.Customer.STUDENT) {
-                total = total - total * 0.1;
-            }
-            if (delivery) {
-                total += 200;
-            }
-        }
+        var total = PriceCalculator.total(request);
 
         String order = type + ";" + pages
                 + ";" + customer + ";" + total;
